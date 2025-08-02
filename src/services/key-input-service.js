@@ -12,36 +12,28 @@ export class KeyInputService {
 
     constructor(eventAggregator) {
         this._ea = eventAggregator;
-        this._keys = {
-            'enter': 13,
-            'space': 32,
-            'left': 37,
-            'up': 38,
-            'right': 39,
-            'down': 40
-        };
         document.addEventListener('keydown', (event) => { this.handleKeyInput(event); }, true);
     }
 
     handleKeyInput(event) {
-        let keycode = event.keyCode || event.which; // also for cross-browser compatible
-        switch (keycode) {
-            case this._keys.left:
+        const key = event.key.toLowerCase();
+        switch (true) {
+            case key == 'arrowleft' || key == 'a':
                 this._ea.publish('keyPressed', 'left');
                 break;
-            case this._keys.up:
+            case key == 'arrowup' || key == 'w':
                 this._ea.publish('keyPressed', 'up');
                 break;
-            case this._keys.right:
+            case key == 'arrowright' || key == 'd':
                 this._ea.publish('keyPressed', 'right');
                 break;
-            case this._keys.down:
+            case key == 'arrowdown' || key == 's':
                 this._ea.publish('keyPressed', 'down');
                 break;
-            case this._keys.enter:
-                this._ea.publish('game', { 'type': 'start', 'player': 'white' });
+            case key == 'enter':
+                this._ea.publish('game', { 'type': 'start', 'player': 'black' });
                 break;
-            case this._keys.space:
+            case key == 'space':
                 this._ea.publish('game', { 'type': 'start', 'player': 'white' });
                 break;
         }
