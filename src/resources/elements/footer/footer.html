@@ -1,0 +1,19 @@
+<template>
+    <button if.bind="showHelpButton"
+            click.delegate="toggleHelp()">?</button>
+    <button if.bind="showHideButton"
+            click.delegate="toggleHelp()">&times;</button>
+    <div if.bind="showHelpText"
+         class="helpTekst">
+        <ul>
+            <li>Click or tap the board to start</li>
+            <li>Reach target field or defeat opponent to win</li>
+            <li>Move by using the arrow keys or by swiping</li>
+            <li>Catch opponent or lemons to gain strength</li>
+            <li>Larger attacker wins from defender</li>
+            <li>Separated groups of pieces are lost</li>
+        </ul>
+    </div>
+    <h2 class="ashWareLink"><a href="http://www.ashware.nl"
+           target="_blank">&copy;&nbsp;ashWare</a></h2>
+</template>

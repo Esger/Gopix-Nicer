@@ -1,12 +1,10 @@
-<template class="${win ? 'win' : ''}">
-    <require from="resources/elements/tile/tile"></require>
-    <template if.bind="showBoard">
-        <template repeat.for="tile of board">
-            <tile tile.bind="tile"
-                  x.bind="tile.x"
-                  y.bind="tile.y"
-                  max-position.bind="maxPosition"
-                  containerless></tile>
-        </template>
-    </template>
+<template>
+    <require from="resources/elements/header/header"></require>
+    <require from="resources/elements/gopix/gopix"></require>
+    <require from="resources/elements/footer/footer"></require>
+    <header></header>
+    <gopix id="gopix"
+           touchstart.delegate="onTouchStart($event)"
+           touchend.delegate="onTouchEnd($event)"></gopix>
+    <footer></footer>
 </template>

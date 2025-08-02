@@ -16,10 +16,6 @@ export function configure(aurelia) {
   if (environment.debug) {
     aurelia.use.developmentLogging();
   }
-
-  if (environment.testing) {
-    aurelia.use.plugin('aurelia-testing');
-  }
-
+  
   aurelia.start().then(() => aurelia.setRoot());
 }

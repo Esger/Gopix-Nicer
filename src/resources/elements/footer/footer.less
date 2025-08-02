@@ -1,0 +1,59 @@
+:focus {
+    outline: 0;
+}
+
+footer {
+    flex           : 1 1 5vmin;
+    justify-self   : stretch;
+    display        : flex;
+    justify-content: space-between;
+    font-family    : 'Trebuchet MS', Roboto, sans-serif;
+    text-shadow    : 0 0 1px #000;
+    overflow       : visible;
+    z-index        : 10;
+
+    button {
+        background-color: transparent;
+        padding         : 0 10px;
+        margin-left     : -10px;
+        font-size       : 4vmin;
+        line-height     : 0;
+        color           : #fff;
+        cursor          : pointer;
+    }
+}
+
+.helpTekst {
+    position        : absolute;
+    top             : 17vmin;
+    width           : @boardSize;
+    height          : @boardSize;
+    font-family     : 'Trebuchet MS', Roboto, sans-serif;
+    font-weight     : bold;
+    font-size       : 4vmin;
+    line-height     : 5vmin;
+    color           : #fff;
+    text-shadow     : 0 0 1px #000;
+    margin-bottom   : 6vmin;
+    background-color: rgba(255,255,255,.5);
+    border-radius   : .5vmin;
+}
+
+.helpTekst ul {
+    list-style-type: disc;
+    margin         : 0 0 0 4vmin;
+    padding        : 7vmin;
+}
+
+.ashWareLink {
+    display        : flex;
+    flex-direction : column;
+    justify-content: space-around;
+}
+
+.ashWareLink a {
+    font-family    : 'Trebuchet MS', Roboto, sans-serif;
+    font-size      : 3vmin;
+    text-decoration: none;
+    color          : #fff;
+}

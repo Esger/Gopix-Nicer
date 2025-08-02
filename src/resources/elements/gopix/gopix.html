@@ -1,0 +1,16 @@
+<template>
+    <require from="resources/elements/start/start"></require>
+    <row repeat.for="row of sideLength">
+        <field repeat.for="field of sideLength"
+               class="au-animate ${gameOn ? 'showing' : ''}"></field>
+    </row>
+    <template repeat.for="player of players">
+        <piece repeat.for="piece of player.pieces"
+               class="piece--${player.name}"
+               css="transform: translate3D(${piece.x * offsetSize}vmin, ${piece.y * offsetSize}vmin,0) scale(${piece.size},${piece.size}); z-index:${piece.zIndex};">
+            <face class="${piece.moving ? 'moving' : ''} ${piece.dead ? 'dead' : ''}"></face>
+        </piece>
+    </template>
+    <start if.bind="!gameOn"
+           class="startButton"></start>
+</template>

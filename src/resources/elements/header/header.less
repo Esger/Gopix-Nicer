@@ -1,0 +1,43 @@
+header {
+    flex           : 0 1 17vmin;
+    overflow       : hidden;
+    display        : flex;
+    flex-direction : column;
+    justify-content: space-around;
+    align-content  : stretch;
+}
+
+.titleBar {
+    height         : 7vmin;
+    display        : flex;
+    justify-content: space-between;
+}
+
+.pixelCol {
+    display        : flex;
+    flex-direction : column;
+    justify-content: space-between;
+}
+
+.pixel {
+    width        : 1.1vmin;
+    height       : 1.1vmin;
+    border-radius: 50%;
+    transition   : all .3s;
+}
+
+.pixel:not(.off) {
+    box-shadow: 0 0 2px 0 rgba(0, 0, 0, .5);
+}
+
+.white .pixel.on {
+    background-color: #fff;
+}
+
+.black .pixel.on {
+    background-color: #000;
+}
+
+.pixel.off {
+    background-color: transparent;
+}

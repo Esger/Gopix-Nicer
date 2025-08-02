@@ -48,6 +48,7 @@
     },
     "paths": {
         "root": "src",
+        "services": "src/services",
         "resources": "src/resources",
         "elements": "src/resources/elements",
         "attributes": "src/resources/attributes",

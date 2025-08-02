@@ -1,33 +1,7 @@
 board {
-    background-color: transparent;
-    position        : relative;
-    user-select     : none;
-    height          : var(--boardSize);
-    width           : var(--boardSize);
-    transition      : opacity .75s ease-in, transform .75s ease-in;
-    transition-delay: .75s, .75s;
-    user-select     : none;
-
-    &::before {
-        content       : '';
-        display       : block;
-        position      : absolute;
-        inset         : var(--distance) var(--distance) var(--distance) var(--distance);
-        border       : 20px solid #0000;
-        border-radius : 1vmin;
-        background    : linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.55));
-        filter        : blur(10px);
-        pointer-events: none;
-    }
-
-    &.win {
-        transform: scale3d(20, 20, 1);
-        opacity  : 0;
-
-        &::before {
-            border       : 20px solid #00be00;
-            scale        : 1.05;
-            border-radius: calc(~'0.7 * var(--tileSize)');
-        }
-    }
+    flex           : 0 1 @boardSize;
+    display        : flex;
+    flex-direction : column;
+    justify-content: flex-start;
+    position       : relative;
 }
