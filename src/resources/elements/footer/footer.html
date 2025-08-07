@@ -1,9 +1,7 @@
 <template>
-    <button if.bind="showHelpButton"
-            click.delegate="toggleHelp()">?</button>
-    <button if.bind="showHideButton"
-            click.delegate="toggleHelp()">&times;</button>
-    <div if.bind="showHelpText"
+    <button popovertarget="helpTekst">${ showHelpButton ? '?' : 'X'}</button>
+    <div popover
+         id="helpTekst"
          class="helpTekst">
         <ul>
             <li>Click or tap the board to start</li>
