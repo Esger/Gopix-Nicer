@@ -13,7 +13,7 @@ footer {
     z-index        : 10;
 
     button {
-        font-family: 'Trebuchet MS', Roboto, sans-serif;
+        font-family     : 'Trebuchet MS', Roboto, sans-serif;
         font-size       : 3vmin;
         background-color: transparent;
         padding         : 0 10px;
@@ -22,40 +22,66 @@ footer {
         line-height     : 0;
         color           : #fff;
         cursor          : pointer;
+        transition      : all .3s ease-in-out;
     }
 }
 
 .helpTekst {
-    position        : absolute;
-    top             : 17vmin;
-    width           : @boardSize;
-    height          : @boardSize;
     font-family     : 'Trebuchet MS', Roboto, sans-serif;
     font-weight     : bold;
     font-size       : 4vmin;
     line-height     : 5vmin;
     color           : #fff;
     text-shadow     : 0 0 1px #000;
-    margin-bottom   : 6vmin;
-    background-color: rgba(255, 255, 255, .1);
+    background-color: #3d89d9cc;
+    border          : revert;
     border-radius   : .5vmin;
+
+    ul {
+        list-style-type: disc;
+        margin         : 0 0 0 4vmin;
+        padding        : 7vmin;
+    }
 }
 
-.helpTekst ul {
-    list-style-type: disc;
-    margin         : 0 0 0 4vmin;
-    padding        : 7vmin;
+[popover].helpTekst {
+    inset              : 0;
+    margin             : -10vh auto auto;
+    max-width          : min(60ch, calc(100vw - 4em));
+    /* Default closed state */
+    margin-top         : 0;
+    opacity            : 0;
+    transition         : all .3s ease-in-out;
+    transition-behavior: allow-discrete;
+
+    &:popover-open {
+        /* Open state */
+        margin-top: 10vh;
+        opacity   : 1;
+
+        ~button {
+            rotate: 180deg;
+        }
+    }
+}
+
+@starting-style {
+    [popover].helpTekst:popover-open {
+        /* Entry animation starting point */
+        margin-top: -10vh;
+        opacity   : 0;
+    }
 }
 
 .ashWareLink {
     display        : flex;
     flex-direction : column;
     justify-content: space-around;
-}
 
-.ashWareLink a {
-    font-family    : 'Trebuchet MS', Roboto, sans-serif;
-    font-size      : 3vmin;
-    text-decoration: none;
-    color          : #fff;
+    a {
+        font-family    : 'Trebuchet MS', Roboto, sans-serif;
+        font-size      : 3vmin;
+        text-decoration: none;
+        color          : #fff;
+    }
 }
