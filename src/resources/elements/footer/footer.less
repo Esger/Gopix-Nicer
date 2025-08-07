@@ -13,16 +13,26 @@ footer {
     z-index        : 10;
 
     button {
+        position        : fixed;
+        top             : 2vmin;
+        right           : 3vmin;
+        aspect-ratio    : 1;
+        border-radius   : 9in;
+        border          : 3px solid white;
+        margin          : 1vmin 0;
         font-family     : 'Trebuchet MS', Roboto, sans-serif;
-        font-size       : 3vmin;
+        font-size       : ~'max(1.8em, 3vmin)';
+        line-height     : 0;
         background-color: transparent;
         padding         : 0 10px;
-        margin-left     : -10px;
-        font-size       : 4vmin;
-        line-height     : 0;
         color           : #fff;
         cursor          : pointer;
         transition      : all .3s ease-in-out;
+
+        @media screen and (max-width: 600px) {
+            top   : auto;
+            bottom: 2vmin;
+        }
     }
 }
 
@@ -36,18 +46,28 @@ footer {
     background-color: #3d89d9cc;
     border          : revert;
     border-radius   : .5vmin;
+    padding         : 7vmin;
+
+    h1 {
+        font-weight     : bold;
+        font-size       : 5vmin;
+        line-height     : 5vmin;
+        margin-bottom   : 2vmin;
+        color           : #fff;
+        text-shadow     : 0 0 1px #000;
+        background-color: #3d89d9cc;
+    }
 
     ul {
         list-style-type: disc;
         margin         : 0 0 0 4vmin;
-        padding        : 7vmin;
     }
 }
 
 [popover].helpTekst {
     inset              : 0;
     margin             : -10vh auto auto;
-    max-width          : min(60ch, calc(100vw - 4em));
+    max-width          : ~'min(60ch, calc(100vw - 4em))';
     /* Default closed state */
     margin-top         : 0;
     opacity            : 0;
