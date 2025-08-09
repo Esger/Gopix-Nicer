@@ -12,6 +12,8 @@ const MAX_STRENGTH = 11;
 const SIDE_LENGTH = 11;
 const BOARD_SIZE = 77;
 const GAP_SIZE = 0.5;
+const MAX_FRUIT = 90;
+const MAX_FRUIT_ENERGY = 5;
 const DIRECTIONS = {
     up: [0, -1],
     right: [1, 0],
@@ -61,16 +63,34 @@ class Piece {
     }
 }
 
-@inject(EventAggregator, Factory.of(Piece))
+class Lemon {
+    constructor(x, y, energy) {
+        this._x = x;
+        this._y = y;
+        this._energy = energy || Math.ceil(MAX_FRUIT_ENERGY * Math.random());
+        this._consumed = false;
+    }
+    get x() { return this._x; }
+    get y() { return this._y; }
+    get energy() { return this._energy; }
+    get consumed() { return this._consumed; }
+    set consumed(val) { this._consumed = val; }
+    get size() { return 0.4; } // smaller than pieces
+    get zIndex() { return MAX_STRENGTH + 1; } // always on top
+}
+
+@inject(EventAggregator, Factory.of(Piece), Factory.of(Lemon))
 export class GopixCustomElement {
 
-    constructor(eventAggregator, pieceFactory) {
+    constructor(eventAggregator, pieceFactory, lemonFactory) {
 
         this._ea = eventAggregator;
         this._pf = pieceFactory;
+        this._lf = lemonFactory;
 
         this.gameOn = false;
         this.players = [];
+        this.lemons = [];
         this.sideLength = SIDE_LENGTH;
         this.gapSize = GAP_SIZE;
         this.boardSize = BOARD_SIZE;
@@ -91,10 +111,14 @@ export class GopixCustomElement {
                 player.mergeCopies();
                 player.weaken();
                 player.battle(opponent.pieces);
+                // Check for lemon consumption
+                player.consumeLemons(this.lemons);
                 this.players.forEach((pl, i, players) => {
                     pl.killSeparatedPieces();
                     pl.removeDeadPieces();
                 });
+                // Remove consumed lemons
+                this.removeConsumedLemons();
                 if (opponent.totalStrength() == 0) {
                     this.gameOn = false;
                     this._ea.publish('game', {
@@ -104,6 +128,8 @@ export class GopixCustomElement {
                 } else {
                     this.switchSides();
                 }
+                // Add new lemons periodically
+                this.addFruit();
             }
         });
 
@@ -145,6 +171,16 @@ export class GopixCustomElement {
                                 // hisPiece.strengthen(myPiece.strength); // todo maybe not?
                                 myPiece.strength = 0;
                             }
+                        }
+                    });
+                });
+            },
+            consumeLemons(lemons) {
+                this.freePieces.forEach(piece => {
+                    lemons.forEach(lemon => {
+                        if (piece.x == lemon.x && piece.y == lemon.y && !lemon.consumed) {
+                            piece.strengthen(lemon.energy);
+                            lemon.consumed = true;
                         }
                     });
                 });
@@ -343,10 +379,51 @@ export class GopixCustomElement {
         this._ea.publish('player', this.players[this.toplay].name);
     }
 
+    isPositionEmpty(x, y) {
+        // Check if position is occupied by any piece
+        for (let player of this.players) {
+            for (let piece of player.pieces) {
+                if (piece.x === x && piece.y === y) {
+                    return false;
+                }
+            }
+        }
+        // Check if position is occupied by any lemon
+        for (let lemon of this.lemons) {
+            if (lemon.x === x && lemon.y === y && !lemon.consumed) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    addFruit() {
+        if (this.lemons.filter(l => !l.consumed).length < MAX_FRUIT) {
+            let attempts = 0;
+            let maxAttempts = 10; // Prevent infinite loop
+
+            while (attempts < maxAttempts) {
+                let x = Math.floor(SIDE_LENGTH * Math.random());
+                let y = Math.floor(SIDE_LENGTH * Math.random());
+
+                if (this.isPositionEmpty(x, y)) {
+                    this.lemons.push(this._lf(x, y));
+                    break;
+                }
+                attempts++;
+            }
+        }
+    }
+
+    removeConsumedLemons() {
+        this.lemons = this.lemons.filter(lemon => !lemon.consumed);
+    }
+
     // setup the players
     reset() {
         this.gameOn = false;
         this.players = [];
+        this.lemons = [];
         this.players.push(this.player(0, 'white'));
         this.players.push(this.player(1, 'black'));
         this.players[0].addPiece(this._pf(3, 3, 5));
@@ -358,24 +435,4 @@ export class GopixCustomElement {
     attached() {
         this.reset();
     }
-
-    // addFruit() {
-    //     let maxEnergy = 5;
-    //     let maxFruit = 90;
-    //     let fruit = {
-    //         'name': 'lemon',
-    //         'strength': 0,
-    //         'energy': Math.ceil(5 * Math.random())
-    //     };
-    //     let fruitCount = this.getPixes(fruit.name).length;
-    //     if (fruitCount < maxFruit) {
-    //         let y = Math.floor(this.gopix.length * Math.random());
-    //         let x = Math.floor(this.gopix[0].length * Math.random());
-    //         if (this.gopix[y][x].name == 'empty') {
-    //             this.gopix[y][x] = this.copyPix(fruit);
-    //         }
-    //     }
-    // }
-
-
 }
