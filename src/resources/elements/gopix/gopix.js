@@ -75,7 +75,7 @@ class Lemon {
     get energy() { return this._energy; }
     get consumed() { return this._consumed; }
     set consumed(val) { this._consumed = val; }
-    get size() { return 0.4; } // smaller than pieces
+    get size() { return 0.5; } // smaller than pieces
     get zIndex() { return MAX_STRENGTH + 1; } // always on top
 }
 
@@ -398,7 +398,10 @@ export class GopixCustomElement {
     }
 
     addFruit() {
-        if (this.lemons.filter(l => !l.consumed).length < MAX_FRUIT) {
+        let activeLemonCount = this.lemons.filter(l => !l.consumed).length;
+
+        // Only add fruit occasionally and if we're under the limit
+        if (activeLemonCount < MAX_FRUIT && Math.random() < 0.6) { // 60% chance per turn
             let attempts = 0;
             let maxAttempts = 10; // Prevent infinite loop
 
@@ -416,7 +419,11 @@ export class GopixCustomElement {
     }
 
     removeConsumedLemons() {
-        this.lemons = this.lemons.filter(lemon => !lemon.consumed);
+        // Remove consumed lemons individually to preserve array reference
+        for (let i = this.lemons.length - 1; i >= 0; i--) {
+            if (this.lemons[i].consumed)
+                this.lemons.splice(i, 1);
+        }
     }
 
     // setup the players
