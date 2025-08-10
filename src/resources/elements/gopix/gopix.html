@@ -13,7 +13,7 @@
     </template>
     <lemon repeat.for="lemon of lemons"
            class="lemon ${lemon.consumed ? 'consumed' : ''}"
-           css="transform: translate3D(${lemon.x * offsetSize}vmin, ${lemon.y * offsetSize}vmin,0) scale(${lemon.size},${lemon.size}); z-index:${lemon.zIndex};">
+           css="transform: translate3D(${lemon.x * offsetSize}vmin, ${lemon.y * offsetSize}vmin,0) scale(${lemon.size},${lemon.size}); z-index:${gameOn * lemon.zIndex};">
         <fruit class="energy--${lemon.energy}"></fruit>
     </lemon>
     <start if.bind="!gameOn"
